@@ -94,7 +94,7 @@ function M.apply(p, config, set)
   set(0, "@lsp.type.typeAlias.rust",         { fg = p.cyan })                  -- type aliases
   set(0, "@lsp.type.union.rust",             { fg = p.yellow })                -- union types
   set(0, "@lsp.type.constParameter.rust",    { fg = p.orange })                -- const generics
-  set(0, "@lsp.type.formatSpecifier.rust",   { fg = p.fg2 })                    -- {} in format strings → fg (neutral)
+  set(0, "@lsp.type.formatSpecifier.rust",   { fg = p.purple })                  -- {} in format strings → purple
   set(0, "@lsp.type.escapeSequence.rust",    { fg = p.cyan })                  -- \n, \t etc.
   set(0, "@lsp.type.attribute.rust",         { fg = p.orange })                -- #[derive(...)] content
   set(0, "@lsp.type.attributeBracket.rust",  { fg = p.fg2 })                    -- # and [] delimiters around attribute
