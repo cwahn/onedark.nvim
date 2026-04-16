@@ -1,5 +1,8 @@
 # Cloned reference repos — not part of this project
-references/structures/
+references/
 
 # Python virtual environment
 .venv/
+
+# Analysis scripts (dev only)
+scripts/
