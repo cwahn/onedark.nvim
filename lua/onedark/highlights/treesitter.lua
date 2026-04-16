@@ -122,7 +122,7 @@ function M.apply(p, config, set)
   set(0, "@tag.delimiter",          { fg = p.fg2 })
 
   -- ── Operators ─────────────────────────────────────────────────────────────
-  set(0, "@operator",               { fg = p.cyan })
+  set(0, "@operator",               { fg = p.fg2 })  -- vs: keyword.operator → #abb2bf
 
 end
 
