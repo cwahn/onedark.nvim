@@ -41,8 +41,8 @@ function M.apply(p, config, set)
 
   -- ── Window / Layout ───────────────────────────────────────────────────────
   set(0, "WinSeparator",    { fg = p.bg0 })
-  set(0, "VertSplit",       { link = "WinSeparator" })
-  set(0, "EndOfBuffer",     { fg = p.bg1 })
+  set(0, "VertSplit",       { link = "WinSeparator" })  set(0, "WinBar",          { fg = p.fg0,  bg = p.none })
+  set(0, "WinBarNC",        { fg = p.fg0,  bg = p.none })  set(0, "EndOfBuffer",     { fg = p.bg1 })
   set(0, "NonText",         { fg = p.fg0 })
   set(0, "Whitespace",      { fg = p.fg0 })
   set(0, "SpecialKey",      { fg = p.fg0 })

@@ -149,15 +149,16 @@ end
 
 -- ── avante.nvim ───────────────────────────────────────────────────────────────
 function M._avante(p, set)
-  set(0, "AvanteTitle",                 { fg = p.bg1,   bg = p.blue,   bold = true })
-  set(0, "AvanteReversedTitle",         { fg = p.blue,  bg = p.bg3 })
-  set(0, "AvanteSubtitle",              { fg = p.bg1,   bg = p.fg0,    bold = true })
-  set(0, "AvanteReversedSubtitle",      { fg = p.fg0,   bg = p.bg3 })
-  set(0, "AvanteThirdTitle",            { fg = p.bg1,   bg = p.yellow, bold = true })
-  set(0, "AvanteReversedThirdTitle",    { fg = p.yellow, bg = p.bg3 })
+  -- Section bars (WinBar-based) — dimmed, not intrusive
+  set(0, "AvanteTitle",                 { fg = p.fg1,   bg = p.none,   bold = true })
+  set(0, "AvanteReversedTitle",         { fg = p.fg0,   bg = p.none })
+  set(0, "AvanteSubtitle",              { fg = p.fg0,   bg = p.none,   bold = true })
+  set(0, "AvanteReversedSubtitle",      { fg = p.fg0,   bg = p.none })
+  set(0, "AvanteThirdTitle",            { fg = p.fg0,   bg = p.none,   bold = true })
+  set(0, "AvanteReversedThirdTitle",    { fg = p.fg0,   bg = p.none })
   set(0, "AvanteNormal",                { link = "NormalFloat" })
   set(0, "AvanteBorder",                { link = "FloatBorder" })
-  set(0, "AvantePopupHint",             { fg = p.fg0, italic = true })
+  set(0, "AvantePopupHint",             { fg = p.fg0,   italic = true })
   -- Conflict diff markers (inline code editing)
   set(0, "AvanteConflictCurrent",       { bg = p.diff_delete })
   set(0, "AvanteConflictIncoming",      { bg = p.diff_add })
