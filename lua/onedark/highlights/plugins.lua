@@ -1,16 +1,16 @@
 -- lua/onedark/highlights/plugins.lua
 -- Integration highlight groups for popular plugins.
--- Plugins to support (one by one in later phases):
---   [x] telescope.nvim
+-- Plugins to support:
+--   [x] telescope.nvim        (transparent-aware)
 --   [x] nvim-cmp
 --   [x] gitsigns.nvim          → see git.lua
 --   [x] nvim-tree / neo-tree
---   [ ] lualine.nvim            (future)
+--   [x] mini.statusline
+--   [x] avante.nvim
 --   [ ] which-key.nvim          (future)
 --   [ ] illuminate.nvim         (future)
 --   [ ] indent-blankline / ibl  (future)
 --   [ ] flash.nvim              (future)
---   [ ] mini.nvim               (future)
 
 local M = {}
 
@@ -18,30 +18,34 @@ local M = {}
 ---@param config table merged config
 ---@param set fun(ns:integer, name:string, attrs:table)
 function M.apply(p, config, set)
-  M._telescope(p, set)
+  M._telescope(p, config, set)
   M._nvim_cmp(p, set)
   M._nvim_tree(p, set)
+  M._mini_statusline(p, set)
+  M._avante(p, set)
 end
 
 -- ── telescope.nvim ────────────────────────────────────────────────────────────
-function M._telescope(p, set)
-  set(0, "TelescopeNormal",          { fg = p.fg2,   bg = p.bg0 })
-  set(0, "TelescopeBorder",          { fg = p.fg0,   bg = p.bg0 })
+function M._telescope(p, config, set)
+  local bg    = config.transparent and p.none or p.bg0
+  local bg_in = config.transparent and p.none or p.bg1
+  set(0, "TelescopeNormal",          { fg = p.fg2,   bg = bg })
+  set(0, "TelescopeBorder",          { fg = p.fg0,   bg = bg })
   set(0, "TelescopeTitle",           { fg = p.blue,  bold = true })
-  set(0, "TelescopePromptNormal",    { fg = p.fg2,   bg = p.bg1 })
-  set(0, "TelescopePromptBorder",    { fg = p.fg0,   bg = p.bg1 })
+  set(0, "TelescopePromptNormal",    { fg = p.fg2,   bg = bg_in })
+  set(0, "TelescopePromptBorder",    { fg = p.fg0,   bg = bg_in })
   set(0, "TelescopePromptTitle",     { fg = p.blue,  bold = true })
   set(0, "TelescopePromptPrefix",    { fg = p.blue })
   set(0, "TelescopePromptCounter",   { fg = p.fg0 })
-  set(0, "TelescopeResultsNormal",   { fg = p.fg2,   bg = p.bg0 })
-  set(0, "TelescopeResultsBorder",   { fg = p.fg0,   bg = p.bg0 })
+  set(0, "TelescopeResultsNormal",   { fg = p.fg2,   bg = bg })
+  set(0, "TelescopeResultsBorder",   { fg = p.fg0,   bg = bg })
   set(0, "TelescopeResultsTitle",    { fg = p.fg0 })
   set(0, "TelescopeSelection",       { fg = p.fg3,   bg = p.bg2 })
   set(0, "TelescopeSelectionCaret",  { fg = p.blue,  bg = p.bg2 })
   set(0, "TelescopeMultiSelection",  { fg = p.yellow })
   set(0, "TelescopeMatching",        { fg = p.orange, bold = true })
-  set(0, "TelescopePreviewNormal",   { fg = p.fg2,   bg = p.bg0 })
-  set(0, "TelescopePreviewBorder",   { fg = p.fg0,   bg = p.bg0 })
+  set(0, "TelescopePreviewNormal",   { fg = p.fg2,   bg = bg })
+  set(0, "TelescopePreviewBorder",   { fg = p.fg0,   bg = bg })
   set(0, "TelescopePreviewTitle",    { fg = p.green, bold = true })
 end
 
@@ -125,6 +129,42 @@ function M._nvim_tree(p, set)
   set(0, "NeoTreeGitStaged",        { fg = p.green })
   set(0, "NeoTreeFloatBorder",      { link = "FloatBorder" })
   set(0, "NeoTreeFloatTitle",       { link = "FloatTitle" })
+end
+
+-- ── mini.statusline ───────────────────────────────────────────────────────────
+function M._mini_statusline(p, set)
+  -- Mode sections (colored bg blocks)
+  set(0, "MiniStatuslineModeNormal",  { fg = p.bg1, bg = p.green,  bold = true })
+  set(0, "MiniStatuslineModeInsert",  { fg = p.bg1, bg = p.blue,   bold = true })
+  set(0, "MiniStatuslineModeVisual",  { fg = p.bg1, bg = p.purple, bold = true })
+  set(0, "MiniStatuslineModeReplace", { fg = p.bg1, bg = p.red,    bold = true })
+  set(0, "MiniStatuslineModeCommand", { fg = p.bg1, bg = p.yellow, bold = true })
+  set(0, "MiniStatuslineModeOther",   { fg = p.bg1, bg = p.cyan,   bold = true })
+  -- Info sections (inherit StatusLine bg)
+  set(0, "MiniStatuslineDevinfo",     { fg = p.fg1, bg = p.bg3 })
+  set(0, "MiniStatuslineFilename",    { fg = p.fg2, bg = p.bg3 })
+  set(0, "MiniStatuslineFileinfo",    { fg = p.fg1, bg = p.bg3 })
+  set(0, "MiniStatuslineInactive",    { fg = p.fg0, bg = p.bg2 })
+end
+
+-- ── avante.nvim ───────────────────────────────────────────────────────────────
+function M._avante(p, set)
+  set(0, "AvanteTitle",                 { fg = p.bg1,   bg = p.blue,   bold = true })
+  set(0, "AvanteReversedTitle",         { fg = p.blue,  bg = p.bg3 })
+  set(0, "AvanteSubtitle",              { fg = p.bg1,   bg = p.fg0,    bold = true })
+  set(0, "AvanteReversedSubtitle",      { fg = p.fg0,   bg = p.bg3 })
+  set(0, "AvanteThirdTitle",            { fg = p.bg1,   bg = p.yellow, bold = true })
+  set(0, "AvanteReversedThirdTitle",    { fg = p.yellow, bg = p.bg3 })
+  set(0, "AvanteNormal",                { link = "NormalFloat" })
+  set(0, "AvanteBorder",                { link = "FloatBorder" })
+  set(0, "AvantePopupHint",             { fg = p.fg0, italic = true })
+  -- Conflict diff markers (inline code editing)
+  set(0, "AvanteConflictCurrent",       { bg = p.diff_delete })
+  set(0, "AvanteConflictIncoming",      { bg = p.diff_add })
+  set(0, "AvanteConflictCurrentLabel",  { fg = p.bg1, bg = p.red,   bold = true })
+  set(0, "AvanteConflictIncomingLabel", { fg = p.bg1, bg = p.green, bold = true })
+  set(0, "AvanteConflictAncestor",      { bg = p.diff_change })
+  set(0, "AvanteConflictAncestorLabel", { fg = p.bg1, bg = p.orange, bold = true })
 end
 
 return M

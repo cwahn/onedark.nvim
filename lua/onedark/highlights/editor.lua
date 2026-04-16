@@ -59,8 +59,8 @@ function M.apply(p, config, set)
   set(0, "FloatTitle",      { fg = p.blue, bg = p.bg0, bold = true })
 
   -- ── Status Line ───────────────────────────────────────────────────────────
-  set(0, "StatusLine",      { fg = p.fg2,  bg = p.bg0 })
-  set(0, "StatusLineNC",    { fg = p.fg0,  bg = p.bg0 })
+  set(0, "StatusLine",      { fg = p.fg2,  bg = p.bg3 })
+  set(0, "StatusLineNC",    { fg = p.fg0,  bg = p.bg2 })
 
   -- ── Tab Line ──────────────────────────────────────────────────────────────
   set(0, "TabLine",         { fg = p.fg1,  bg = p.bg0 })
