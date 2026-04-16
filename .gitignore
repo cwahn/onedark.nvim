@@ -1,2 +1,5 @@
 # Cloned reference repos — not part of this project
 references/structures/
+
+# Python virtual environment
+.venv/

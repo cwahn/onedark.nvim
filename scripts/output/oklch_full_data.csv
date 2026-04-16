@@ -1,0 +1,88 @@
+name,hex,category,role,variant,R,G,B,L,C,H
+chalky,#e5c07b,syntax-accent,"yellow — types, classes, constants",classic,0.8980,0.7529,0.4824,0.8249,0.0969,82.2573
+coral,#e06c75,syntax-accent,"red — variables, tags, headings",classic,0.8784,0.4235,0.4588,0.6708,0.1448,16.9705
+fountainBlue,#56b6c2,syntax-accent,"cyan — operators, support fns, regex",classic,0.3373,0.7137,0.7608,0.7231,0.0916,206.3635
+green,#98c379,syntax-accent,"green — strings, inserted diffs",classic,0.5961,0.7647,0.4745,0.7683,0.1103,133.0321
+malibu,#61afef,syntax-accent,"blue — functions, methods, links",classic,0.3804,0.6863,0.9373,0.7304,0.1214,245.3229
+purple,#c678dd,syntax-accent,"purple — keywords, storage, selectors",classic,0.7765,0.4706,0.8667,0.6936,0.1636,318.1888
+whiskey,#d19a66,syntax-accent,"orange — numbers, constants, attrs",classic,0.8196,0.6039,0.4000,0.7273,0.0948,63.8048
+fg: lightWhite (normal text),#abb2bf,neutral,main foreground,classic,0.6706,0.6980,0.7490,0.7621,0.0203,263.0295
+fg: d7dae0 (activityBar fg),#d7dae0,neutral,bright foreground / activity bar,classic,0.8431,0.8549,0.8784,0.8878,0.0089,264.6004
+fg: dcdcdc (active tab fg),#dcdcdc,neutral,active tab foreground,classic,0.8627,0.8627,0.8627,0.8945,0.0001,271.1520
+fg: f0f0f0 (list focus fg),#f0f0f0,neutral,list focus foreground,classic,0.9412,0.9412,0.9412,0.9551,0.0001,271.1520
+fg: 9da5b4 (statusbar fg),#9da5b4,neutral,statusbar / titlebar foreground,classic,0.6157,0.6471,0.7059,0.7203,0.0237,263.1913
+fg: c0bdbd (btn secondary fg),#c0bdbd,neutral,button secondary foreground,classic,0.7529,0.7412,0.7412,0.8008,0.0033,15.7316
+comment: lightDark,#7f848e,neutral,comments (italic),classic,0.4980,0.5176,0.5569,0.6125,0.0163,264.4841
+comment: dark,#5c6370,neutral,"dimmed comments, quotes",classic,0.3608,0.3882,0.4392,0.4983,0.0226,262.9414
+lineNr: inactive,#495162,neutral,inactive line numbers,classic,0.2863,0.3176,0.3843,0.4345,0.0300,265.3049
+lineNr: active,#abb2bf,neutral,active line number (=fg),classic,0.6706,0.6980,0.7490,0.7621,0.0203,263.0295
+gitDecor: ignored,#636b78,neutral,git ignored resource,classic,0.3882,0.4196,0.4706,0.5256,0.0228,260.1833
+whitespace,#ffffff1d,neutral,whitespace markers (alpha),classic,1.0000,1.0000,1.0000,1.0000,0.0001,271.1520
+indentGuide,#3b4048,neutral,indent guide,classic,0.2314,0.2510,0.2824,0.3699,0.0153,259.8504
+indentGuide: active,#c8c8c8,neutral,active indent guide (before alpha),classic,0.7843,0.7843,0.7843,0.8328,0.0001,271.1520
+bg: editorGroup (darkest),#181a1f,background,deepest bg / borders,classic,0.0941,0.1020,0.1216,0.2179,0.0103,268.2254
+bg: input,#1d1f23,background,input field bg,classic,0.1137,0.1216,0.1373,0.2389,0.0082,264.4376
+bg: sidebar / tabs / status,#21252b,background,secondary panels,classic,0.1294,0.1451,0.1686,0.2630,0.0127,258.4100
+bg: scrollbar shadow,#23252c,background,shadow,classic,0.1373,0.1451,0.1725,0.2654,0.0134,272.8527
+bg: editor (main),#282c34,background,main editor background,classic,0.1569,0.1725,0.2039,0.2925,0.0157,264.3187
+bg: cursorLine,#2c313c,background,cursor line highlight,classic,0.1725,0.1922,0.2353,0.3130,0.0210,265.9258
+bg: textBlockQuote,#2e3440,background,block quote bg,classic,0.1804,0.2039,0.2510,0.3244,0.0230,264.2011
+bg: btn secondary,#30333d,background,secondary button bg,classic,0.1882,0.2000,0.2392,0.3223,0.0183,272.1732
+bg: listHover / tab hover,#323842,background,hover state bg,classic,0.1961,0.2196,0.2588,0.3391,0.0195,260.6851
+bg: list active / suggest sel,#2c313a,background,active selection bg,classic,0.1725,0.1922,0.2275,0.3121,0.0177,262.2653
+bg: sideBarSection header,#282c34,background,section header (=editor),classic,0.1569,0.1725,0.2039,0.2925,0.0157,264.3187
+bg: focusBorder,#3e4452,background,"focus borders, panel border",classic,0.2431,0.2667,0.3216,0.3867,0.0252,266.9355
+bg: button,#404754,background,button bg,classic,0.2510,0.2784,0.3294,0.3967,0.0239,262.8642
+bg: actionBar toggled,#525761,background,toggled action,classic,0.3216,0.3412,0.3804,0.4559,0.0175,264.4140
+bg: bracketMatch,#515a6b,background,bracket match bg,classic,0.3176,0.3529,0.4196,0.4662,0.0300,263.1700
+sel: visual (67769660),#677696,selection,visual selection (60/255 alpha),classic,0.4039,0.4627,0.5882,0.5658,0.0530,265.1620
+sel: selectionHighlight,#ffd33d,selection,selection highlight (44 alpha),classic,1.0000,0.8275,0.2392,0.8807,0.1632,91.5980
+sel: findMatch,#d19a66,selection,find match (44 alpha),classic,0.8196,0.6039,0.4000,0.7273,0.0948,63.8048
+sel: findMatchBorder,#ffffff,selection,find match border (5a alpha),classic,1.0000,1.0000,1.0000,1.0000,0.0001,271.1520
+sel: findMatchHighlight,#ffffff,selection,find match highlight (22 alpha),classic,1.0000,1.0000,1.0000,1.0000,0.0001,271.1520
+sel: wordHighlight,#d2e0ff,selection,word highlight (2f alpha),classic,0.8235,0.8784,1.0000,0.9059,0.0453,266.1815
+sel: wordHighlightStrong,#abb2bf,selection,word highlight strong (26 alpha),classic,0.6706,0.6980,0.7490,0.7621,0.0203,263.0295
+ui: badge bg (activityBarBadge),#4d78cc,ui-chrome,activity bar badge,classic,0.3020,0.4706,0.8000,0.5823,0.1380,262.4798
+ui: badge fg,#f8fafd,ui-chrome,badge foreground,classic,0.9725,0.9804,0.9922,0.9844,0.0046,258.6388
+ui: textLink,#61afef,ui-chrome,text links (=malibu),classic,0.3804,0.6863,0.9373,0.7304,0.1214,245.3229
+ui: textPreformat,#d19a66,ui-chrome,preformatted text (=whiskey),classic,0.8196,0.6039,0.4000,0.7273,0.0948,63.8048
+ui: statusbar debug bg,#cc6633,ui-chrome,debug statusbar,classic,0.8000,0.4000,0.2000,0.6228,0.1445,45.0534
+ui: statusbar remote bg,#4d78cc,ui-chrome,remote statusbar,classic,0.3020,0.4706,0.8000,0.5823,0.1380,262.4798
+ui: hoverWidget highlightFg,#61afef,ui-chrome,hover widget highlight,classic,0.3804,0.6863,0.9373,0.7304,0.1214,245.3229
+ui: listHighlight fg,#ecebeb,ui-chrome,list highlight fg,classic,0.9255,0.9216,0.9216,0.9408,0.0011,11.5741
+ui: listWarning fg,#d19a66,ui-chrome,list warning (=whiskey),classic,0.8196,0.6039,0.4000,0.7273,0.0948,63.8048
+ui: tab activeBorder,#b4b4b4,ui-chrome,active tab bottom border,classic,0.7059,0.7059,0.7059,0.7699,0.0001,271.1520
+ui: settings headerFg,#ffffff,ui-chrome,settings header,classic,1.0000,1.0000,1.0000,1.0000,0.0001,271.1520
+ui: descriptionFg,#abb2bf,ui-chrome,description foreground,classic,0.6706,0.6980,0.7490,0.7621,0.0203,263.0295
+ui: inlayHint bg,#2c313c,ui-chrome,inlay hint bg,classic,0.1725,0.1922,0.2353,0.3130,0.0210,265.9258
+ui: inlayHint fg,#abb2bf,ui-chrome,inlay hint fg,classic,0.6706,0.6980,0.7490,0.7621,0.0203,263.0295
+ansi: black,#3f4451,ansi-normal,ANSI black,classic,0.2471,0.2667,0.3176,0.3872,0.0231,268.7074
+ansi: red,#e05561,ansi-normal,ANSI red,classic,0.8784,0.3333,0.3804,0.6358,0.1732,18.4283
+ansi: green,#8cc265,ansi-normal,ANSI green,classic,0.5490,0.7608,0.3961,0.7552,0.1361,133.4970
+ansi: yellow,#d18f52,ansi-normal,ANSI yellow,classic,0.8196,0.5608,0.3216,0.7036,0.1115,62.0822
+ansi: blue,#4aa5f0,ansi-normal,ANSI blue,classic,0.2902,0.6471,0.9412,0.7001,0.1402,246.5660
+ansi: cyan,#42b3c2,ansi-normal,ANSI cyan,classic,0.2588,0.7020,0.7608,0.7094,0.1020,207.5904
+ansi: magenta,#c162de,ansi-normal,ANSI magenta,classic,0.7569,0.3843,0.8706,0.6569,0.1972,317.6922
+ansi: white,#d7dae0,ansi-normal,ANSI white,classic,0.8431,0.8549,0.8784,0.8878,0.0089,264.6004
+ansi-br: black,#4f5666,ansi-bright,ANSI bright black,classic,0.3098,0.3373,0.4000,0.4530,0.0277,266.6287
+ansi-br: red,#ff616e,ansi-bright,ANSI bright red,classic,1.0000,0.3804,0.4314,0.6999,0.1920,18.7489
+ansi-br: green,#a5e075,ansi-bright,ANSI bright green,classic,0.6471,0.8784,0.4588,0.8427,0.1508,132.5679
+ansi-br: yellow,#f0a45d,ansi-bright,ANSI bright yellow,classic,0.9412,0.6431,0.3647,0.7790,0.1254,62.2484
+ansi-br: blue,#4dc4ff,ansi-bright,ANSI bright blue,classic,0.3020,0.7686,1.0000,0.7778,0.1344,234.0374
+ansi-br: cyan,#4cd1e0,ansi-bright,ANSI bright cyan,classic,0.2980,0.8196,0.8784,0.7948,0.1151,205.8233
+ansi-br: magenta,#de73ff,ansi-bright,ANSI bright magenta,classic,0.8706,0.4510,1.0000,0.7312,0.2170,317.6236
+ansi-br: white,#e6e6e6,ansi-bright,ANSI bright white,classic,0.9020,0.9020,0.9020,0.9249,0.0001,271.1520
+diag: error token,#f44747,diagnostic,error token / illegal,classic,0.9569,0.2784,0.2784,0.6483,0.2098,25.2049
+diag: editorError,#c24038,diagnostic,error squiggles,classic,0.7608,0.2510,0.2196,0.5560,0.1675,27.4045
+diag: deepRed,#BE5046,diagnostic,PHP embedded / special error,classic,0.7451,0.3137,0.2745,0.5720,0.1439,27.6646
+diag: editorWarning,#d19a66,diagnostic,warning squiggles (=whiskey),classic,0.8196,0.6039,0.4000,0.7273,0.0948,63.8048
+diag: info token,#61afef,diagnostic,info token (=malibu),classic,0.3804,0.6863,0.9373,0.7304,0.1214,245.3229
+diag: debug token,#c678dd,diagnostic,debug token (=purple),classic,0.7765,0.4706,0.8667,0.6936,0.1636,318.1888
+diag: cursor,#528bff,diagnostic,editor cursor,classic,0.3216,0.5451,1.0000,0.6562,0.1827,262.7499
+diff: gutter added,#109868,diff,gutter added bg,classic,0.0627,0.5961,0.4078,0.6021,0.1293,161.7084
+diff: gutter deleted,#9A353D,diff,gutter deleted bg,classic,0.6039,0.2078,0.2392,0.4768,0.1346,19.2526
+diff: gutter modified,#948B60,diff,gutter modified bg,classic,0.5804,0.5451,0.3765,0.6338,0.0608,97.7774
+diff: inserted text bg,#00809b,diff,diff inserted bg (before alpha 33),classic,0.0000,0.5020,0.6078,0.5546,0.1007,219.5327
+bracket: pair 1,#d19a66,bracket,bracket pair 1 (=whiskey),classic,0.8196,0.6039,0.4000,0.7273,0.0948,63.8048
+bracket: pair 2,#c678dd,bracket,bracket pair 2 (=purple),classic,0.7765,0.4706,0.8667,0.6936,0.1636,318.1888
+bracket: pair 3,#56b6c2,bracket,bracket pair 3 (=fountainBlue),classic,0.3373,0.7137,0.7608,0.7231,0.0916,206.3635
