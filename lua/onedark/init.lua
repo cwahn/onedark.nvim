@@ -13,6 +13,8 @@ local defaults = {
   italic_comments = true,
   -- Toggle italic keywords
   italic_keywords = false,
+  -- Make editor background transparent (inherits terminal background)
+  transparent = false,
   -- Override specific highlight groups: { Normal = { bg = "#..." } }
   overrides = {},
 }

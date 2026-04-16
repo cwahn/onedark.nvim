@@ -12,8 +12,8 @@ function M.apply(p, config, set)
   -- ── Variables ─────────────────────────────────────────────────────────────
   set(0, "@variable",               { fg = p.red })           -- vs: variable → red
   set(0, "@variable.builtin",       { fg = p.red,    italic = true })
-  set(0, "@variable.parameter",     { fg = p.fg2 })           -- vs: variable.parameter → fg
-  set(0, "@variable.parameter.builtin", { fg = p.fg2, italic = true })
+  set(0, "@variable.parameter",     { fg = p.red })            -- vs: variable.parameter → variable → red
+  set(0, "@variable.parameter.builtin", { fg = p.red, italic = true })
   set(0, "@variable.member",        { fg = p.red })
 
   -- ── Constants ─────────────────────────────────────────────────────────────

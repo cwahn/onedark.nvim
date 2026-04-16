@@ -66,8 +66,8 @@ function M.apply(p, config, set)
   set(0, "@lsp.type.modifier",         { fg = p.purple })
   set(0, "@lsp.type.namespace",        { fg = p.yellow })
   set(0, "@lsp.type.number",           { link = "Number" })
-  set(0, "@lsp.type.operator",         { link = "Operator" })
-  set(0, "@lsp.type.parameter",        { link = "@variable.parameter" }) -- defer to TS (fg)
+  set(0, "@lsp.type.operator",         { fg = p.fg2 })             -- vs: keyword.operator → #abb2bf (not cyan)
+  set(0, "@lsp.type.parameter",        { link = "@variable" })     -- vs: variable.parameter → variable → red
   set(0, "@lsp.type.property",         { fg = p.red })
   set(0, "@lsp.type.regexp",           { fg = p.cyan })
   set(0, "@lsp.type.string",           { link = "String" })
@@ -87,10 +87,10 @@ function M.apply(p, config, set)
 
   -- ── Rust Analyzer – language-specific semantic tokens ────────────────────
   -- RA custom types have NO automatic Neovim fallback; must be explicit.
-  set(0, "@lsp.type.lifetime.rust",          { fg = p.yellow, italic = true }) -- vs: entity.name.lifetime.rust → yellow
-  set(0, "@lsp.type.selfKeyword.rust",       { fg = p.red,    italic = true }) -- vs: variable.language.rust → red
+  set(0, "@lsp.type.lifetime.rust",          { fg = p.fg2 })                    -- vs: storage.modifier.lifetime.rust → #abb2bf
+  set(0, "@lsp.type.selfKeyword.rust",       { fg = p.purple, italic = true }) -- vs: keyword → purple
   set(0, "@lsp.type.selfTypeKeyword.rust",   { fg = p.yellow, italic = true }) -- Self type
-  set(0, "@lsp.type.builtinType.rust",       { fg = p.yellow, italic = true }) -- i32, bool, str, etc.
+  set(0, "@lsp.type.builtinType.rust",       { fg = p.fg2 })                    -- vs: support.type.primitive → fallback fg
   set(0, "@lsp.type.typeAlias.rust",         { fg = p.cyan })                  -- type aliases
   set(0, "@lsp.type.union.rust",             { fg = p.yellow })                -- union types
   set(0, "@lsp.type.constParameter.rust",    { fg = p.orange })                -- const generics

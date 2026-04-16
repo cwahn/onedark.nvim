@@ -9,9 +9,11 @@ local M = {}
 function M.apply(p, config, set)
 
   -- ── Base ──────────────────────────────────────────────────────────────────
-  set(0, "Normal",          { fg = p.fg2,  bg = p.bg1 })
-  set(0, "NormalFloat",     { fg = p.fg2,  bg = p.bg0 })
-  set(0, "NormalNC",        { fg = p.fg1,  bg = p.bg1 })
+  local bg_main  = config.transparent and p.none or p.bg1
+  local bg_dark  = config.transparent and p.none or p.bg0
+  set(0, "Normal",          { fg = p.fg2,  bg = bg_main })
+  set(0, "NormalFloat",     { fg = p.fg2,  bg = bg_dark })
+  set(0, "NormalNC",        { fg = p.fg1,  bg = bg_main })
 
   -- ── Cursor / Line ─────────────────────────────────────────────────────────
   set(0, "Cursor",          { fg = p.bg1,  bg = p.cursor })
