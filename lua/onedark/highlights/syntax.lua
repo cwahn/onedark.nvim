@@ -30,7 +30,7 @@ function M.apply(p, config, set)
   set(0, "Conditional",    { fg = p.purple, italic = config.italic_keywords })
   set(0, "Repeat",         { fg = p.purple, italic = config.italic_keywords })
   set(0, "Label",          { fg = p.red })
-  set(0, "Operator",       { fg = p.cyan })
+  set(0, "Operator",       { fg = p.fg2 })
   set(0, "Keyword",        { fg = p.purple, italic = config.italic_keywords })
   set(0, "Exception",      { fg = p.purple })
 
