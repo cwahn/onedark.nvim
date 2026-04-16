@@ -94,9 +94,11 @@ function M.apply(p, config, set)
   set(0, "@lsp.type.typeAlias.rust",         { fg = p.cyan })                  -- type aliases
   set(0, "@lsp.type.union.rust",             { fg = p.yellow })                -- union types
   set(0, "@lsp.type.constParameter.rust",    { fg = p.orange })                -- const generics
-  set(0, "@lsp.type.formatSpecifier.rust",   { fg = p.blue })                  -- {} in format strings
+  set(0, "@lsp.type.formatSpecifier.rust",   { fg = p.fg2 })                    -- {} in format strings → fg (neutral)
   set(0, "@lsp.type.escapeSequence.rust",    { fg = p.cyan })                  -- \n, \t etc.
-  set(0, "@lsp.type.attribute.rust",         { fg = p.orange })                -- #[derive(...)]
+  set(0, "@lsp.type.attribute.rust",         { fg = p.orange })                -- #[derive(...)] content
+  set(0, "@lsp.type.attributeBracket.rust",  { fg = p.fg2 })                    -- # and [] delimiters around attribute
+  set(0, "@lsp.typemod.attributeBracket.attribute.rust", { fg = p.fg2 })        -- override priority-127 link (attr context)
   set(0, "@lsp.type.derive.rust",            { fg = p.orange, italic = true }) -- derive macros
   set(0, "@lsp.type.macro.rust",             { fg = p.orange })                -- macros (override generic)
   set(0, "@lsp.type.macroBang.rust",         { fg = p.orange })                -- macro!
