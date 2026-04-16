@@ -55,8 +55,9 @@ function M.apply(p, config, set)
   set(0, "PmenuThumb",      { bg = p.fg1 })
 
   -- ── Float Border ─────────────────────────────────────────────────────────
-  set(0, "FloatBorder",     { fg = p.fg0,  bg = p.bg0 })
-  set(0, "FloatTitle",      { fg = p.blue, bg = p.bg0, bold = true })
+  local bg_float = config.transparent and p.none or p.bg0
+  set(0, "FloatBorder",     { fg = p.fg0,  bg = bg_float })
+  set(0, "FloatTitle",      { fg = p.blue, bg = bg_float, bold = true })
 
   -- ── Status Line ───────────────────────────────────────────────────────────
   set(0, "StatusLine",      { fg = p.fg2,  bg = p.bg3 })
