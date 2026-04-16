@@ -9,15 +9,15 @@ local M = {}
 M.none = "NONE"
 
 -- ── Base Greys ───────────────────────────────────────────────────────────────
-M.bg0 = "#181a1f" -- editorGroup.background ("black")
-M.bg1 = "#282c34" -- editor.background
-M.bg2 = "#2c313c" -- editor.lineHighlightBackground
-M.bg3 = "#323842" -- list.focusBackground / selection bg
+M.bg0 = "#1a1a1a" -- darkest background — NormalFloat ("black")         (was #181a1f H=268°)
+M.bg1 = "#2c2c2c" -- main editor background — Normal bg                  (was #282c34 H=264°)
+M.bg2 = "#313131" -- slightly raised — CursorLine                        (was #2c313c H=266°)
+M.bg3 = "#383838" -- selection background — Visual                       (was #323842 H=263°)
 
-M.fg0 = "#5c6370" -- "dark"      — dimmed comments, subtle text
-M.fg1 = "#7f848e" -- "lightDark" — inactive line numbers, status
-M.fg2 = "#abb2bf" -- "lightWhite"— main foreground
-M.fg3 = "#d7dae0" -- terminal ansiWhite — brightest fg
+M.fg0 = "#636363" -- dimmest fg — comment, subtle text                   (was #5c6370 H=265°)
+M.fg1 = "#848484" -- medium fg — line numbers, inactive status           (was #7f848e H=266°)
+M.fg2 = "#b2b2b2" -- main foreground — Normal fg, punctuation            (was #abb2bf H=264°)
+M.fg3 = "#dadada" -- brightest fg — selected, bright white               (was #d7dae0 H=265°)
 
 -- ── Accent Colors (OneDark Pro Classic named colors) ────────────────────────
 M.red     = "#e06c75" -- coral        — variables, tags
