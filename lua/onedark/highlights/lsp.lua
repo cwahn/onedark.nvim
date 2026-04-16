@@ -16,11 +16,12 @@ function M.apply(p, config, set)
   set(0, "DiagnosticOk",               { fg = p.ok })
 
   -- Virtual text
-  set(0, "DiagnosticVirtualTextError", { fg = p.error,   bg = p.bg1 })
-  set(0, "DiagnosticVirtualTextWarn",  { fg = p.warning, bg = p.bg1 })
-  set(0, "DiagnosticVirtualTextInfo",  { fg = p.info,    bg = p.bg1 })
-  set(0, "DiagnosticVirtualTextHint",  { fg = p.hint,    bg = p.bg1 })
-  set(0, "DiagnosticVirtualTextOk",    { fg = p.ok,      bg = p.bg1 })
+  local vt_bg = config.transparent and p.none or p.bg1
+  set(0, "DiagnosticVirtualTextError", { fg = p.error,   bg = vt_bg })
+  set(0, "DiagnosticVirtualTextWarn",  { fg = p.warning, bg = vt_bg })
+  set(0, "DiagnosticVirtualTextInfo",  { fg = p.info,    bg = vt_bg })
+  set(0, "DiagnosticVirtualTextHint",  { fg = p.hint,    bg = vt_bg })
+  set(0, "DiagnosticVirtualTextOk",    { fg = p.ok,      bg = vt_bg })
 
   -- Underlines
   set(0, "DiagnosticUnderlineError",   { sp = p.error,   undercurl = true })
@@ -46,7 +47,7 @@ function M.apply(p, config, set)
   set(0, "LspReferenceRead",           { bg = p.bg3 })
   set(0, "LspReferenceWrite",          { bg = p.bg3, bold = true })
   set(0, "LspSignatureActiveParameter",{ fg = p.orange, bold = true, underline = true })
-  set(0, "LspInlayHint",               { fg = p.fg0,   bg = p.bg2,  italic = true })
+  set(0, "LspInlayHint",               { fg = p.fg0,   bg = config.transparent and p.none or p.bg2, italic = true })
   set(0, "LspCodeLens",                { fg = p.fg0,   italic = true })
   set(0, "LspCodeLensSeparator",       { fg = p.fg0 })
 
@@ -77,7 +78,7 @@ function M.apply(p, config, set)
   set(0, "@lsp.type.variable",         { link = "@variable" })   -- defer to TS (red)
 
   -- ── LSP Semantic Token Modifiers ─────────────────────────────────────────
-  set(0, "@lsp.mod.declaration",       { bold = true })
+  set(0, "@lsp.mod.declaration",       { bold = false })  -- removed: too noisy in Rust
   set(0, "@lsp.mod.defaultLibrary",    { italic = true })
   set(0, "@lsp.mod.deprecated",        { fg = p.fg0, strikethrough = true })
   set(0, "@lsp.mod.documentation",     { fg = p.fg0, italic = true })

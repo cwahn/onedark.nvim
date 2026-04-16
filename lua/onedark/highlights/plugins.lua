@@ -4,12 +4,12 @@
 --   [x] telescope.nvim        (transparent-aware)
 --   [x] nvim-cmp
 --   [x] gitsigns.nvim          → see git.lua
---   [x] nvim-tree / neo-tree
+--   [x] nvim-tree / neo-tree  (transparent-aware)
 --   [x] mini.statusline
 --   [x] avante.nvim
---   [ ] which-key.nvim          (future)
---   [ ] illuminate.nvim         (future)
---   [ ] indent-blankline / ibl  (future)
+--   [x] vim-illuminate
+--   [x] indent-blankline / ibl
+--   [x] which-key.nvim
 --   [ ] flash.nvim              (future)
 
 local M = {}
@@ -20,9 +20,12 @@ local M = {}
 function M.apply(p, config, set)
   M._telescope(p, config, set)
   M._nvim_cmp(p, set)
-  M._nvim_tree(p, set)
+  M._nvim_tree(p, config, set)
   M._mini_statusline(p, set)
   M._avante(p, set)
+  M._illuminate(p, set)
+  M._ibl(p, set)
+  M._which_key(p, set)
 end
 
 -- ── telescope.nvim ────────────────────────────────────────────────────────────
@@ -86,10 +89,10 @@ function M._nvim_cmp(p, set)
 end
 
 -- ── nvim-tree / neo-tree ──────────────────────────────────────────────────────
-function M._nvim_tree(p, set)
-  -- nvim-tree
-  set(0, "NvimTreeNormal",          { fg = p.fg2,   bg = p.bg0 })
-  set(0, "NvimTreeNormalFloat",     { fg = p.fg2,   bg = p.bg0 })
+function M._nvim_tree(p, config, set)
+  local bg_side = config.transparent and p.none or p.bg0
+  set(0, "NvimTreeNormal",          { fg = p.fg2,   bg = bg_side })
+  set(0, "NvimTreeNormalFloat",     { fg = p.fg2,   bg = bg_side })
   set(0, "NvimTreeRootFolder",      { fg = p.blue,  bold = true })
   set(0, "NvimTreeFolderName",      { fg = p.blue })
   set(0, "NvimTreeFolderIcon",      { fg = p.blue })
@@ -111,8 +114,8 @@ function M._nvim_tree(p, set)
   set(0, "NvimTreeGitIgnored",      { fg = p.fg0 })
 
   -- neo-tree
-  set(0, "NeoTreeNormal",           { fg = p.fg2,   bg = p.bg0 })
-  set(0, "NeoTreeNormalNC",         { fg = p.fg2,   bg = p.bg0 })
+  set(0, "NeoTreeNormal",           { fg = p.fg2,   bg = bg_side })
+  set(0, "NeoTreeNormalNC",         { fg = p.fg2,   bg = bg_side })
   set(0, "NeoTreeRootName",         { fg = p.blue,  bold = true })
   set(0, "NeoTreeDirectoryName",    { fg = p.blue })
   set(0, "NeoTreeDirectoryIcon",    { fg = p.blue })
@@ -166,6 +169,34 @@ function M._avante(p, set)
   set(0, "AvanteConflictIncomingLabel", { fg = p.bg1, bg = p.green, bold = true })
   set(0, "AvanteConflictAncestor",      { bg = p.diff_change })
   set(0, "AvanteConflictAncestorLabel", { fg = p.bg1, bg = p.orange, bold = true })
+end
+
+-- ── vim-illuminate ─────────────────────────────────────────────────────────────
+function M._illuminate(p, set)
+  set(0, "IlluminatedWordText",  { bg = p.bg3 })
+  set(0, "IlluminatedWordRead",  { bg = p.bg3 })
+  set(0, "IlluminatedWordWrite", { bg = p.bg3, bold = true })
+end
+
+-- ── indent-blankline / ibl ─────────────────────────────────────────────────────
+function M._ibl(p, set)
+  set(0, "IblIndent",        { fg = p.bg3 })
+  set(0, "IblScope",         { fg = p.fg0 })
+  set(0, "IblWhitespace",    { fg = p.bg3 })
+  -- legacy indent-blankline v2
+  set(0, "IndentBlanklineChar",         { fg = p.bg3 })
+  set(0, "IndentBlanklineContextChar",  { fg = p.fg0 })
+end
+
+-- ── which-key.nvim ─────────────────────────────────────────────────────────────
+function M._which_key(p, set)
+  set(0, "WhichKey",          { fg = p.blue })
+  set(0, "WhichKeyGroup",     { fg = p.purple })
+  set(0, "WhichKeySeparator", { fg = p.fg0 })
+  set(0, "WhichKeyDesc",      { fg = p.fg2 })
+  set(0, "WhichKeyFloat",     { bg = p.bg0 })
+  set(0, "WhichKeyBorder",    { link = "FloatBorder" })
+  set(0, "WhichKeyValue",     { fg = p.fg0, italic = true })
 end
 
 return M
