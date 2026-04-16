@@ -90,7 +90,7 @@ function M.apply(p, config, set)
   set(0, "@lsp.type.lifetime.rust",          { fg = p.fg2 })                    -- vs: storage.modifier.lifetime.rust → #abb2bf
   set(0, "@lsp.type.selfKeyword.rust",       { fg = p.purple, italic = true }) -- vs: keyword → purple
   set(0, "@lsp.type.selfTypeKeyword.rust",   { fg = p.yellow, italic = true }) -- Self type
-  set(0, "@lsp.type.builtinType.rust",       { fg = p.fg2 })                    -- vs: support.type.primitive → fallback fg
+  set(0, "@lsp.type.builtinType.rust",       { fg = p.yellow, italic = true }) -- i32, bool, str, etc. → yellow (intentional)
   set(0, "@lsp.type.typeAlias.rust",         { fg = p.cyan })                  -- type aliases
   set(0, "@lsp.type.union.rust",             { fg = p.yellow })                -- union types
   set(0, "@lsp.type.constParameter.rust",    { fg = p.orange })                -- const generics
