@@ -1,77 +1,65 @@
 -- lua/onedark/palette.lua
--- OKLCH-derived hex color palette.
--- All hex values are to be filled in during the color-mapping phase.
--- Naming convention follows OneDark Pro's semantic color roles.
+-- OneDark Pro Classic — original hex values, used for visual regression testing.
+-- Swap back to OKLCH-derived values (main branch) once highlight mappings are verified.
 --
--- Oklch is used for computation; final values exported as sRGB hex strings.
--- Reference: https://oklch.com/
+-- Source: https://github.com/Binaryify/OneDark-Pro v3.19.0 Classic variant
 
 local M = {}
 
 M.none = "NONE"
 
--- ── Base Greys (cold-toned, for UI structure) ────────────────────────────────
--- Four dark shades (background side) and four light shades (foreground side),
--- forming an implicit scale from darkest to lightest.
+-- ── Base Greys ───────────────────────────────────────────────────────────────
+M.bg0 = "#181a1f" -- editorGroup.background ("black")
+M.bg1 = "#282c34" -- editor.background
+M.bg2 = "#2c313c" -- editor.lineHighlightBackground
+M.bg3 = "#323842" -- list.focusBackground / selection bg
 
-M.bg0 = "#181a1f" -- darkest — NormalFloat background ("black")
-M.bg1 = "#282c34" -- main editor background — Normal bg
-M.bg2 = "#2c313c" -- slightly raised — CursorLine
-M.bg3 = "#333842" -- selection background — Visual
+M.fg0 = "#5c6370" -- "dark"      — dimmed comments, subtle text
+M.fg1 = "#7f848e" -- "lightDark" — inactive line numbers, status
+M.fg2 = "#abb2bf" -- "lightWhite"— main foreground
+M.fg3 = "#d7dae0" -- terminal ansiWhite — brightest fg
 
-M.fg0 = "#7c858d" -- dimmest fg — Comment, subtle text
-M.fg1 = "#98a7b2" -- medium fg — LineNr, StatusLine inactive
-M.fg2 = "#a7b4be" -- main foreground — Normal fg, punctuation
-M.fg3 = "#d5dbdf" -- brightest fg — "white", selected text
-
--- ── Accent Colors ─────────────────────────────────────────────────────────────
--- Hues taken from OneDark Pro; lightness/chroma adjusted in Oklch for
--- perceptual consistency. All accents should have similar lightness to fg2.
-
-M.red     = "#f18c91" -- coral    → variables, tags, deleted diffs    (CAM16 J=62, M=35, H=17)
-M.orange  = "#e69a4c" -- whiskey  → numbers, constants, attributes     (CAM16 J=62, M=35, H=64)
-M.yellow  = "#d5a540" -- chalky   → types, classes, namespaces          (CAM16 J=62, M=35, H=82)
-M.green   = "#8fbd6e" -- green    → strings, added diffs               (CAM16 J=62, M=35, H=133)
-M.cyan    = "#4cc0ce" -- fountainBlue → operators, support functions   (CAM16 J=62, M=35, H=206)
-M.blue    = "#71b4ed" -- malibu   → functions, methods, links          (CAM16 J=62, M=35, H=245)
-M.purple  = "#cd95de" -- purple   → keywords, storage, selectors       (CAM16 J=62, M=35, H=318)
+-- ── Accent Colors (OneDark Pro Classic named colors) ────────────────────────
+M.red     = "#e06c75" -- coral        — variables, tags
+M.orange  = "#d19a66" -- whiskey      — numbers, constants, attributes
+M.yellow  = "#e5c07b" -- chalky       — types, classes, namespaces
+M.green   = "#98c379" -- green        — strings, added diffs
+M.cyan    = "#56b6c2" -- fountainBlue — operators, support functions
+M.blue    = "#61afef" -- malibu       — functions, methods, links
+M.purple  = "#c678dd" -- purple       — keywords, storage, selectors
 
 -- ── Diagnostic / Special ─────────────────────────────────────────────────────
-M.error     = "#dd6570" -- bright red — error squiggles, DiagnosticError  (J=50, M=45)
-M.warning   = "#e69a4c" -- orange    — DiagnosticWarn                      (=M.orange)
-M.info      = "#71b4ed" -- blue      — DiagnosticInfo                      (=M.blue)
-M.hint      = "#78bac2" -- cyan      — DiagnosticHint                      (J=62, M=25)
-M.ok        = "#8fbd6e" -- green     — DiagnosticOk                        (=M.green)
-
-M.cursor    = "#5baaf7" -- cursor color (bright blue, separate from malibu) (J=58, M=42)
-M.deep_red  = "#cf6a63" -- deepRed — embedded language markers              (J=48, M=38)
+M.error     = "#e06c75" -- coral (diagnostic text)
+M.warning   = "#d19a66" -- whiskey
+M.info      = "#61afef" -- malibu
+M.hint      = "#56b6c2" -- fountainBlue
+M.ok        = "#98c379" -- green
+M.cursor    = "#528bff" -- editorCursor.foreground
+M.deep_red  = "#be5046" -- deepRed — embedded language markers
 
 -- ── Diff ─────────────────────────────────────────────────────────────────────
-M.diff_add  = "#5d734d" -- added line background
-M.diff_del  = "#8e5b5d" -- deleted line background
-M.diff_mod  = "#836549" -- modified line background
-M.diff_text = "#4c8289" -- changed text within a modified line
+M.diff_add  = "#1a4d30" -- added line background   (approx. diffEditor insert over bg1)
+M.diff_del  = "#4b1c1e" -- deleted line background
+M.diff_mod  = "#3d3018" -- modified line background
+M.diff_text = "#00556a" -- changed text within modified line
 
--- ── Terminal ANSI ─────────────────────────────────────────────────────────────
--- Normal (CAM16 J=55, M=35) — dimmer than syntax accents
--- Bright (CAM16 J=68, M=40) — brighter, slightly more vivid
+-- ── Terminal ANSI (from VS Code OneDark Pro theme.json) ──────────────────────
+M.ansi_black         = "#3f4451"
+M.ansi_red           = "#e05561"
+M.ansi_green         = "#8cc265"
+M.ansi_yellow        = "#d18f52"
+M.ansi_blue          = "#4aa5f0"
+M.ansi_cyan          = "#42b3c2"
+M.ansi_magenta       = "#c162de"
+M.ansi_white         = "#d7dae0"
 
-M.ansi_black         = "#3b3f4a" -- bg-adjacent dark
-M.ansi_red           = "#de7c82"
-M.ansi_green         = "#80ac5f"
-M.ansi_yellow        = "#d48a3d"
-M.ansi_blue          = "#60a4dc"
-M.ansi_cyan          = "#35afbd"
-M.ansi_magenta       = "#bc85cc"
-M.ansi_white         = "#a7b4be" -- =fg2
-
-M.ansi_bright_black  = "#5a5f6e" -- slightly lighter than ansi_black
-M.ansi_bright_red    = "#ff999e"
-M.ansi_bright_green  = "#98cd6f"
-M.ansi_bright_yellow = "#fca447"
-M.ansi_bright_blue   = "#7ac2ff"
-M.ansi_bright_cyan   = "#37d1e2"
-M.ansi_bright_magenta = "#e09ef4"
-M.ansi_bright_white  = "#d5dbdf" -- =fg3
+M.ansi_bright_black   = "#4f5666"
+M.ansi_bright_red     = "#ff616e"
+M.ansi_bright_green   = "#a5e075"
+M.ansi_bright_yellow  = "#f0a45d"
+M.ansi_bright_blue    = "#4dc4ff"
+M.ansi_bright_cyan    = "#4cd1e0"
+M.ansi_bright_magenta = "#de73ff"
+M.ansi_bright_white   = "#e6e6e6"
 
 return M
