@@ -61,20 +61,20 @@ function M.apply(p, config, set)
   set(0, "@lsp.type.function",         { fg = p.blue })
   set(0, "@lsp.type.interface",        { fg = p.yellow })
   set(0, "@lsp.type.keyword",          { fg = p.purple, italic = config.italic_keywords })
-  set(0, "@lsp.type.macro",            { fg = p.purple })
+  set(0, "@lsp.type.macro",            { fg = p.orange })        -- vs: macro → orange
   set(0, "@lsp.type.method",           { fg = p.blue })
   set(0, "@lsp.type.modifier",         { fg = p.purple })
   set(0, "@lsp.type.namespace",        { fg = p.yellow })
   set(0, "@lsp.type.number",           { link = "Number" })
   set(0, "@lsp.type.operator",         { link = "Operator" })
-  set(0, "@lsp.type.parameter",        { fg = p.orange })
+  set(0, "@lsp.type.parameter",        { link = "@variable.parameter" }) -- defer to TS (fg)
   set(0, "@lsp.type.property",         { fg = p.red })
   set(0, "@lsp.type.regexp",           { fg = p.cyan })
   set(0, "@lsp.type.string",           { link = "String" })
   set(0, "@lsp.type.struct",           { fg = p.yellow })
   set(0, "@lsp.type.type",             { fg = p.yellow })
   set(0, "@lsp.type.typeParameter",    { fg = p.yellow })
-  set(0, "@lsp.type.variable",         { fg = p.fg2 })
+  set(0, "@lsp.type.variable",         { link = "@variable" })   -- defer to TS (red)
 
   -- ── LSP Semantic Token Modifiers ─────────────────────────────────────────
   set(0, "@lsp.mod.declaration",       { bold = true })
@@ -84,6 +84,34 @@ function M.apply(p, config, set)
   set(0, "@lsp.mod.readonly",          { fg = p.orange })
   set(0, "@lsp.mod.static",            { italic = true })
   set(0, "@lsp.mod.abstract",          { italic = true })
+
+  -- ── Rust Analyzer – language-specific semantic tokens ────────────────────
+  -- RA custom types have NO automatic Neovim fallback; must be explicit.
+  set(0, "@lsp.type.lifetime.rust",          { fg = p.yellow, italic = true }) -- vs: entity.name.lifetime.rust → yellow
+  set(0, "@lsp.type.selfKeyword.rust",       { fg = p.red,    italic = true }) -- vs: variable.language.rust → red
+  set(0, "@lsp.type.selfTypeKeyword.rust",   { fg = p.yellow, italic = true }) -- Self type
+  set(0, "@lsp.type.builtinType.rust",       { fg = p.yellow, italic = true }) -- i32, bool, str, etc.
+  set(0, "@lsp.type.typeAlias.rust",         { fg = p.cyan })                  -- type aliases
+  set(0, "@lsp.type.union.rust",             { fg = p.yellow })                -- union types
+  set(0, "@lsp.type.constParameter.rust",    { fg = p.orange })                -- const generics
+  set(0, "@lsp.type.formatSpecifier.rust",   { fg = p.blue })                  -- {} in format strings
+  set(0, "@lsp.type.escapeSequence.rust",    { fg = p.cyan })                  -- \n, \t etc.
+  set(0, "@lsp.type.attribute.rust",         { fg = p.orange })                -- #[derive(...)]
+  set(0, "@lsp.type.derive.rust",            { fg = p.orange, italic = true }) -- derive macros
+  set(0, "@lsp.type.macro.rust",             { fg = p.orange })                -- macros (override generic)
+  set(0, "@lsp.type.macroBang.rust",         { fg = p.orange })                -- macro!
+  set(0, "@lsp.type.procMacro.rust",         { fg = p.orange, italic = true }) -- proc macros
+  set(0, "@lsp.type.unresolvedReference.rust", { fg = p.error, undercurl = true })
+
+  -- Rust mutable / unsafe modifiers (RA-only, no VS Code auto-fallback)
+  set(0, "@lsp.typemod.variable.mutable.rust",   { underline = true })         -- mut let
+  set(0, "@lsp.typemod.parameter.mutable.rust",  { underline = true })         -- mut param
+  set(0, "@lsp.typemod.self.mutable.rust",        { underline = true })         -- &mut self
+  set(0, "@lsp.mod.unsafe",                       { fg = p.deep_red })          -- unsafe fn/block
+  set(0, "@lsp.typemod.function.unsafe.rust",     { fg = p.deep_red })
+  set(0, "@lsp.typemod.method.unsafe.rust",       { fg = p.deep_red })
+  set(0, "@lsp.mod.controlFlow",                  { italic = true })            -- ?, return, break
+  set(0, "@lsp.mod.library",                      { italic = true })            -- from external crate
 
 end
 

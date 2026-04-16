@@ -10,10 +10,10 @@ local M = {}
 function M.apply(p, config, set)
 
   -- ── Variables ─────────────────────────────────────────────────────────────
-  set(0, "@variable",               { fg = p.fg2 })
+  set(0, "@variable",               { fg = p.red })           -- vs: variable → red
   set(0, "@variable.builtin",       { fg = p.red,    italic = true })
-  set(0, "@variable.parameter",     { fg = p.orange })
-  set(0, "@variable.parameter.builtin", { fg = p.orange, italic = true })
+  set(0, "@variable.parameter",     { fg = p.fg2 })           -- vs: variable.parameter → fg
+  set(0, "@variable.parameter.builtin", { fg = p.fg2, italic = true })
   set(0, "@variable.member",        { fg = p.red })
 
   -- ── Constants ─────────────────────────────────────────────────────────────
@@ -52,7 +52,7 @@ function M.apply(p, config, set)
   set(0, "@function",               { link = "Function" })
   set(0, "@function.builtin",       { fg = p.cyan })
   set(0, "@function.call",          { fg = p.blue })
-  set(0, "@function.macro",         { fg = p.purple })
+  set(0, "@function.macro",         { fg = p.orange })         -- vs: macro → orange
   set(0, "@function.method",        { fg = p.blue })
   set(0, "@function.method.call",   { fg = p.blue })
   set(0, "@constructor",            { fg = p.yellow })
