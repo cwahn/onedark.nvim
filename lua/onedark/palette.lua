@@ -1,23 +1,24 @@
 -- lua/onedark/palette.lua
--- OneDark Pro Classic — original hex values, used for visual regression testing.
--- Swap back to OKLCH-derived values (main branch) once highlight mappings are verified.
+-- Color palette for cwahn-onedark.nvim.
+-- Base greys: OneDark Pro Classic exact values (H≈265°, slight cool-blue cast).
+-- Accent colors: OneDark Pro Classic named colors.
 --
--- Source: https://github.com/Binaryify/OneDark-Pro v3.19.0 Classic variant
+-- Reference: https://github.com/Binaryify/OneDark-Pro v3.19.0 Classic variant
 
 local M = {}
 
 M.none = "NONE"
 
--- ── Base Greys ───────────────────────────────────────────────────────────────
-M.bg0 = "#1a1a1a" -- darkest background — NormalFloat ("black")         (was #181a1f H=268°)
-M.bg1 = "#2c2c2c" -- main editor background — Normal bg                  (was #282c34 H=264°)
-M.bg2 = "#313131" -- slightly raised — CursorLine                        (was #2c313c H=266°)
-M.bg3 = "#383838" -- selection background — Visual                       (was #323842 H=263°)
+-- ── Base Greys (OneDark Pro Classic — slight cool-blue hue, H≈265°) ─────────
+M.bg0 = "#181a1f" -- darkest background — NormalFloat ("black")
+M.bg1 = "#282c34" -- main editor background — Normal bg
+M.bg2 = "#2c313c" -- slightly raised — CursorLine
+M.bg3 = "#323842" -- selection background — Visual
 
-M.fg0 = "#636363" -- dimmest fg — comment, subtle text                   (was #5c6370 H=265°)
-M.fg1 = "#848484" -- medium fg — line numbers, inactive status           (was #7f848e H=266°)
-M.fg2 = "#b2b2b2" -- main foreground — Normal fg, punctuation            (was #abb2bf H=264°)
-M.fg3 = "#dadada" -- brightest fg — selected, bright white               (was #d7dae0 H=265°)
+M.fg0 = "#5c6370" -- dimmest fg — comment, subtle text
+M.fg1 = "#7f848e" -- medium fg — line numbers, inactive status
+M.fg2 = "#abb2bf" -- main foreground — Normal fg, punctuation
+M.fg3 = "#d7dae0" -- brightest fg — selected, bright white
 
 -- ── Accent Colors (OneDark Pro Classic named colors) ────────────────────────
 M.red     = "#e06c75" -- coral        — variables, tags
