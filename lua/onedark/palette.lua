@@ -1,6 +1,7 @@
 -- lua/onedark/palette.lua
 -- Color palette for cwahn-onedark.nvim.
--- Base greys: OneDark Pro Classic exact values (H≈265°, slight cool-blue cast).
+-- Base greys: OneDark Pro Classic exact values (H≈265°, slight cool-blue cast),
+-- except fg0/fg1, which are lightened in OKLCH (C and H kept) to WCAG 3.5:1 / 4:1 on bg1.
 -- Accent colors: OneDark Pro Classic named colors.
 --
 -- Reference: https://github.com/Binaryify/OneDark-Pro v3.19.0 Classic variant
@@ -15,8 +16,8 @@ M.bg1 = "#282c34" -- main editor background — Normal bg
 M.bg2 = "#2c313c" -- slightly raised — CursorLine
 M.bg3 = "#323842" -- selection background — Visual
 
-M.fg0 = "#5c6370" -- dimmest fg — comment, subtle text
-M.fg1 = "#7f848e" -- medium fg — line numbers, inactive status
+M.fg0 = "#78808e" -- dimmest fg — comment, line numbers, subtle text (WCAG 3.52:1 on bg1; OKLCH L 0.598 C 0.023 H 262)
+M.fg1 = "#848993" -- medium fg — inactive window text, tabline (WCAG 3.99:1 on bg1; OKLCH L 0.629 C 0.016 H 264)
 M.fg2 = "#abb2bf" -- main foreground — Normal fg, punctuation
 M.fg3 = "#d7dae0" -- brightest fg — selected, bright white
 
