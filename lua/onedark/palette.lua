@@ -2,7 +2,7 @@
 -- Color palette for cwahn-onedark.nvim.
 -- Base greys: OneDark Pro Classic exact values (H≈265°, slight cool-blue cast),
 -- except fg0/fg1, which are lightened in OKLCH (C and H kept) to WCAG 3.5:1 / 4:1 on bg1.
--- Accent colors: OneDark Pro Classic named colors.
+-- Accent colors: OneDark Pro Classic named colors, OKLCH chroma × 0.9 (L and H kept).
 --
 -- Reference: https://github.com/Binaryify/OneDark-Pro v3.19.0 Classic variant
 
@@ -22,22 +22,22 @@ M.fg2 = "#abb2bf" -- main foreground — Normal fg, punctuation
 M.fg3 = "#d7dae0" -- brightest fg — selected, bright white
 
 -- ── Accent Colors (OneDark Pro Classic named colors) ────────────────────────
-M.red     = "#e06c75" -- coral        — variables, tags
-M.orange  = "#d19a66" -- whiskey      — numbers, constants, attributes
-M.yellow  = "#e5c07b" -- chalky       — types, classes, namespaces
-M.green   = "#98c379" -- green        — strings, added diffs
-M.cyan    = "#56b6c2" -- fountainBlue — operators, support functions
-M.blue    = "#61afef" -- malibu       — functions, methods, links
-M.purple  = "#c678dd" -- purple       — keywords, storage, selectors
+M.red     = "#da7178" -- coral        — variables, tags
+M.orange  = "#cd9c6d" -- whiskey      — numbers, constants, attributes
+M.yellow  = "#e2c184" -- chalky       — types, classes, namespaces
+M.green   = "#9bc280" -- green        — strings, added diffs
+M.cyan    = "#61b5bf" -- fountainBlue — operators, support functions
+M.blue    = "#6aafe8" -- malibu       — functions, methods, links
+M.purple  = "#c27dd7" -- purple       — keywords, storage, selectors
 
 -- ── Diagnostic / Special ─────────────────────────────────────────────────────
-M.error     = "#e06c75" -- coral (diagnostic text)
-M.warning   = "#d19a66" -- whiskey
-M.info      = "#61afef" -- malibu
-M.hint      = "#56b6c2" -- fountainBlue
-M.ok        = "#98c379" -- green
+M.error     = "#da7178" -- coral (diagnostic text)
+M.warning   = "#cd9c6d" -- whiskey
+M.info      = "#6aafe8" -- malibu
+M.hint      = "#61b5bf" -- fountainBlue
+M.ok        = "#9bc280" -- green
 M.cursor    = "#528bff" -- editorCursor.foreground
-M.deep_red  = "#be5046" -- deepRed — embedded language markers
+M.deep_red  = "#b8564c" -- deepRed — embedded language markers
 
 -- ── Diff ─────────────────────────────────────────────────────────────────────
 M.diff_add  = "#1a4d30" -- added line background   (approx. diffEditor insert over bg1)
