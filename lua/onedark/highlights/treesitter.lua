@@ -13,6 +13,7 @@ function M.apply(p, config, set)
   set(0, "@variable",               { fg = p.red })           -- vs: variable → red
   set(0, "@variable.builtin",       { fg = p.yellow })        -- vs: variable.language → yellow
   set(0, "@variable.parameter",     { fg = p.red, italic = true })
+  set(0, "@variable.parameter.macro", { link = "@variable.parameter" }) -- macro parameters keep italics in Rust
   set(0, "@variable.parameter.builtin", { link = "@variable.builtin" })
   set(0, "@variable.member",        { fg = p.red })
 
@@ -46,6 +47,8 @@ function M.apply(p, config, set)
   -- ── Attributes ────────────────────────────────────────────────────────────
   set(0, "@attribute",              { fg = p.orange })
   set(0, "@attribute.builtin",      { link = "@attribute" })
+  set(0, "@attribute.name",         { fg = p.fg2 })          -- vs: meta.attribute.rust
+  set(0, "@attribute.argument",     { link = "@attribute.name" })
   set(0, "@property",               { fg = p.red })
 
   -- ── Functions ─────────────────────────────────────────────────────────────
@@ -53,6 +56,7 @@ function M.apply(p, config, set)
   set(0, "@function.builtin",       { fg = p.cyan })
   set(0, "@function.call",          { fg = p.blue })
   set(0, "@function.macro",         { link = "Macro" })       -- TextMate; semantic macro names are orange
+  set(0, "@function.macro.definition", { link = "@lsp.type.macro" }) -- user override: macro_rules!
   set(0, "@function.method",        { fg = p.blue })
   set(0, "@function.method.call",   { fg = p.blue })
   set(0, "@constructor",            { fg = p.yellow })
@@ -123,6 +127,10 @@ function M.apply(p, config, set)
 
   -- ── Operators ─────────────────────────────────────────────────────────────
   set(0, "@operator",               { fg = p.fg2 })  -- vs: keyword.operator → #abb2bf
+  set(0, "@operator.assignment",    { fg = p.cyan })        -- vs: keyword.operator.assignment
+  set(0, "@operator.comparison",     { fg = p.cyan })        -- vs: keyword.operator.comparison
+  set(0, "@operator.logical",        { fg = p.cyan })        -- vs: keyword.operator.logical
+  set(0, "@operator.bitwise",        { fg = p.cyan })        -- vs: keyword.operator.bitwise
 
   -- ── Rust TextMate roles (before semantic highlighting) ───────────────────
   set(0, "@variable.parameter.rust", { link = "@variable" }) -- grammar uses variable.other; LSP adds italics
