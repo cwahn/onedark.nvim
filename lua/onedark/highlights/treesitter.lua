@@ -11,24 +11,24 @@ function M.apply(p, config, set)
 
   -- ── Variables ─────────────────────────────────────────────────────────────
   set(0, "@variable",               { fg = p.red })           -- vs: variable → red
-  set(0, "@variable.builtin",       { fg = p.red,    italic = true })
-  set(0, "@variable.parameter",     { fg = p.red })            -- vs: variable.parameter → variable → red
-  set(0, "@variable.parameter.builtin", { fg = p.red, italic = true })
+  set(0, "@variable.builtin",       { fg = p.yellow })        -- vs: variable.language → yellow
+  set(0, "@variable.parameter",     { fg = p.red, italic = true })
+  set(0, "@variable.parameter.builtin", { link = "@variable.builtin" })
   set(0, "@variable.member",        { fg = p.red })
 
   -- ── Constants ─────────────────────────────────────────────────────────────
   set(0, "@constant",               { link = "Constant" })
-  set(0, "@constant.builtin",       { fg = p.orange, italic = true })
-  set(0, "@constant.macro",         { fg = p.purple })
+  set(0, "@constant.builtin",       { link = "Constant" })
+  set(0, "@constant.macro",         { link = "Constant" })
 
   -- ── Strings / Characters ──────────────────────────────────────────────────
   set(0, "@string",                 { link = "String" })
-  set(0, "@string.documentation",   { fg = p.green,  italic = true })
-  set(0, "@string.regexp",          { fg = p.cyan })
+  set(0, "@string.documentation",   { link = "String" })
+  set(0, "@string.regexp",          { fg = p.red })           -- vs: later string.regexp rule → red
   set(0, "@string.escape",          { fg = p.cyan })
-  set(0, "@string.special",         { fg = p.cyan })
+  set(0, "@string.special",         { link = "String" })
   set(0, "@string.special.symbol",  { fg = p.cyan })
-  set(0, "@string.special.url",     { fg = p.blue,   underline = true })
+  set(0, "@string.special.url",     { underline = true })
   set(0, "@character",              { link = "Character" })
   set(0, "@character.special",      { link = "SpecialChar" })
 
@@ -39,20 +39,20 @@ function M.apply(p, config, set)
 
   -- ── Types ─────────────────────────────────────────────────────────────────
   set(0, "@type",                   { link = "Type" })
-  set(0, "@type.builtin",           { fg = p.yellow, italic = true })
+  set(0, "@type.builtin",           { fg = p.yellow })
   set(0, "@type.qualifier",         { link = "StorageClass" })
   set(0, "@type.definition",        { fg = p.yellow })
 
   -- ── Attributes ────────────────────────────────────────────────────────────
   set(0, "@attribute",              { fg = p.orange })
-  set(0, "@attribute.builtin",      { fg = p.orange, italic = true })
+  set(0, "@attribute.builtin",      { link = "@attribute" })
   set(0, "@property",               { fg = p.red })
 
   -- ── Functions ─────────────────────────────────────────────────────────────
   set(0, "@function",               { link = "Function" })
   set(0, "@function.builtin",       { fg = p.cyan })
   set(0, "@function.call",          { fg = p.blue })
-  set(0, "@function.macro",         { fg = p.orange })         -- vs: macro → orange
+  set(0, "@function.macro",         { link = "Macro" })       -- TextMate; semantic macro names are orange
   set(0, "@function.method",        { fg = p.blue })
   set(0, "@function.method.call",   { fg = p.blue })
   set(0, "@constructor",            { fg = p.yellow })
@@ -61,58 +61,58 @@ function M.apply(p, config, set)
   set(0, "@keyword",                { fg = p.purple, italic = config.italic_keywords })
   set(0, "@keyword.coroutine",      { fg = p.purple, italic = config.italic_keywords })
   set(0, "@keyword.function",       { fg = p.purple, italic = config.italic_keywords })
-  set(0, "@keyword.operator",       { fg = p.purple })
-  set(0, "@keyword.import",         { fg = p.blue })
-  set(0, "@keyword.type",           { fg = p.purple })
-  set(0, "@keyword.modifier",       { fg = p.purple })
+  set(0, "@keyword.operator",       { link = "@keyword" })    -- vs: keyword.operator.word → purple
+  set(0, "@keyword.import",         { link = "@keyword" })
+  set(0, "@keyword.type",           { link = "@keyword" })
+  set(0, "@keyword.modifier",       { link = "@keyword" })
   set(0, "@keyword.repeat",         { fg = p.purple, italic = config.italic_keywords })
-  set(0, "@keyword.return",         { fg = p.purple })
-  set(0, "@keyword.debug",          { fg = p.red })
-  set(0, "@keyword.exception",      { fg = p.purple })
+  set(0, "@keyword.return",         { link = "@keyword" })
+  set(0, "@keyword.debug",          { link = "Debug" })
+  set(0, "@keyword.exception",      { link = "@keyword" })
   set(0, "@keyword.conditional",    { fg = p.purple, italic = config.italic_keywords })
-  set(0, "@keyword.conditional.ternary", { fg = p.cyan })
-  set(0, "@keyword.directive",      { fg = p.yellow })
-  set(0, "@keyword.directive.define", { fg = p.purple })
+  set(0, "@keyword.conditional.ternary", { link = "@keyword" })
+  set(0, "@keyword.directive",      { link = "PreProc" })
+  set(0, "@keyword.directive.define", { link = "Define" })
 
   -- ── Punctuation ───────────────────────────────────────────────────────────
   set(0, "@punctuation.delimiter",  { fg = p.fg2 })
   set(0, "@punctuation.bracket",    { fg = p.fg2 })
-  set(0, "@punctuation.special",    { fg = p.cyan })
+  set(0, "@punctuation.special",    { fg = p.purple })        -- vs: punctuation.section.embedded → purple
 
   -- ── Comments ──────────────────────────────────────────────────────────────
   set(0, "@comment",                { link = "Comment" })
   set(0, "@comment.documentation",  { fg = p.fg0, italic = config.italic_comments })
-  set(0, "@comment.error",          { fg = p.error,   bold = true, italic = true })
-  set(0, "@comment.warning",        { fg = p.warning, bold = true, italic = true })
-  set(0, "@comment.todo",           { fg = p.yellow,  bold = true, italic = true })
-  set(0, "@comment.note",           { fg = p.info,    bold = true, italic = true })
+  set(0, "@comment.error",          { link = "Comment" })
+  set(0, "@comment.warning",        { link = "Comment" })
+  set(0, "@comment.todo",           { link = "Comment" })
+  set(0, "@comment.note",           { link = "Comment" })
 
   -- ── Markup (markdown, etc.) ───────────────────────────────────────────────
-  set(0, "@markup.strong",          { bold = true })
-  set(0, "@markup.italic",          { italic = true })
-  set(0, "@markup.strikethrough",   { strikethrough = true })
+  set(0, "@markup.strong",          { fg = p.orange })        -- vs: markup.bold names the scope, not the style
+  set(0, "@markup.italic",          { fg = p.purple, italic = true }) -- vs: markup.italic.markdown
+  set(0, "@markup.strikethrough",   {})
   set(0, "@markup.underline",       { underline = true })
-  set(0, "@markup.heading",         { fg = p.red,    bold = true })
-  set(0, "@markup.heading.1",       { fg = p.red,    bold = true })
-  set(0, "@markup.heading.2",       { fg = p.orange, bold = true })
-  set(0, "@markup.heading.3",       { fg = p.yellow, bold = true })
-  set(0, "@markup.heading.4",       { fg = p.green,  bold = true })
-  set(0, "@markup.heading.5",       { fg = p.blue,   bold = true })
-  set(0, "@markup.heading.6",       { fg = p.purple, bold = true })
-  set(0, "@markup.quote",           { fg = p.fg0,   italic = true })
-  set(0, "@markup.math",            { fg = p.cyan })
-  set(0, "@markup.link",            { fg = p.blue,   underline = true })
-  set(0, "@markup.link.label",      { fg = p.blue })
-  set(0, "@markup.link.url",        { fg = p.blue,   underline = true })
-  set(0, "@markup.raw",             { fg = p.green })
-  set(0, "@markup.raw.block",       { fg = p.green })
-  set(0, "@markup.list",            { fg = p.yellow })
-  set(0, "@markup.list.checked",    { fg = p.green })
-  set(0, "@markup.list.unchecked",  { fg = p.fg1 })
+  set(0, "@markup.heading",         { fg = p.red })           -- vs: markup.heading
+  set(0, "@markup.heading.1",       { link = "@markup.heading" })
+  set(0, "@markup.heading.2",       { link = "@markup.heading" })
+  set(0, "@markup.heading.3",       { link = "@markup.heading" })
+  set(0, "@markup.heading.4",       { link = "@markup.heading" })
+  set(0, "@markup.heading.5",       { link = "@markup.heading" })
+  set(0, "@markup.heading.6",       { link = "@markup.heading" })
+  set(0, "@markup.quote",           { fg = p.fg0 })           -- vs: markup.quote.markdown
+  set(0, "@markup.math",            {})
+  set(0, "@markup.link",            {})
+  set(0, "@markup.link.label",      { fg = p.blue })          -- vs: string.other.link.title.markdown
+  set(0, "@markup.link.url",        { fg = p.purple, underline = true }) -- vs: markup.underline.link.markdown
+  set(0, "@markup.raw",             { fg = p.green })         -- vs: markup.inline.raw.markdown
+  set(0, "@markup.raw.block",       { link = "@markup.raw" })
+  set(0, "@markup.list",            { fg = p.yellow })        -- vs: punctuation.definition.list.begin.markdown
+  set(0, "@markup.list.checked",    { link = "@markup.list" })
+  set(0, "@markup.list.unchecked",  { link = "@markup.list" })
 
   -- ── Namespace / Module ────────────────────────────────────────────────────
   set(0, "@module",                 { fg = p.yellow })
-  set(0, "@module.builtin",         { fg = p.yellow, italic = true })
+  set(0, "@module.builtin",         { link = "@module" })
   set(0, "@label",                  { fg = p.red })
 
   -- ── HTML / XML Tags ───────────────────────────────────────────────────────
@@ -123,6 +123,16 @@ function M.apply(p, config, set)
 
   -- ── Operators ─────────────────────────────────────────────────────────────
   set(0, "@operator",               { fg = p.fg2 })  -- vs: keyword.operator → #abb2bf
+
+  -- ── Rust TextMate roles (before semantic highlighting) ───────────────────
+  set(0, "@variable.parameter.rust", { link = "@variable" }) -- grammar uses variable.other; LSP adds italics
+  set(0, "@constant.builtin.rust",   { link = "Type" })      -- vs: entity.name.type.{option,result}.rust
+  set(0, "@type.builtin.rust",       { fg = p.purple })      -- vs: storage.type.{primitive,numeric}.rust
+  set(0, "@attribute.rust",          { link = "Type" })      -- vs: entity.name.type.lifetime.rust
+  set(0, "@attribute.builtin.rust",  { link = "@attribute.rust" })
+  set(0, "@character.special.rust",  { link = "@variable" }) -- standalone `_`; also shared by range/wildcard
+  set(0, "@keyword.debug.rust",      { link = "Macro" })     -- dbg! is a macro in TextMate
+  set(0, "@punctuation.special.rust", { fg = p.fg2 })        -- vs: punctuation.definition.attribute.rust
 
 end
 
